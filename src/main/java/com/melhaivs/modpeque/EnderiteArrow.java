@@ -48,4 +48,43 @@ public final class EnderiteArrow {
         CustomData cd = stack.get(DataComponents.CUSTOM_DATA);
         return cd != null && "arrow".equals(cd.copyTag().getStringOr("enderite_dp", ""));
     }
+
+    // Se llama cuando aparece una entidad en el mundo (tambien al recargar chunks: por eso la etiqueta evita multiplicar dos veces).
+    private static void alCargar(Entity entity, ServerLevel level) {
+        if (!(entity instanceof AbstractArrow arrow)) return;
+        if (arrow.getTags().contains(TAG)) return;
+        ItemStack origen = arrow.getPickupItemStackOrigin();
+        if (!esEnderita(origen)) return;
+
+        arrow.addTag(TAG);
+        arrow.setBaseDamage(arrow.getBaseDamage() * MULT_DANO);
+
+        // Infinidad: solo si la flecha se gasto de verdad (pickup ALLOWED) y quien dispara no esta en creativo
+        if (arrow.pickup == AbstractArrow.Pickup.ALLOWED
+                && arrow.getOwner() instanceof ServerPlayer player
+                && !player.getAbilities().instabuild) {
+            ItemStack arma = arrow.getWeaponItem();
+            if (arma != null && tieneInfinidad(level, arma)) {
+                ItemStack devuelta = origen.copyWithCount(1);
+                if (!player.getInventory().add(devuelta)) player.drop(devuelta, false);
+                arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
+            }
+        }
+    }
+
+    private static boolean tieneInfinidad(ServerLevel level, ItemStack arma) {
+        var registro = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        return EnchantmentHelper.getItemEnchantmentLevel(registro.getOrThrow(Enchantments.INFINITY), arma) > 0;
+    }
+
+    private static void alHerir(LivingEntity victima, DamageSource fuente, float base, float recibido, boolean bloqueado) {
+        if (bloqueado || recibido <= 0.0F) return;
+        if (!(fuente.getDirectEntity() instanceof AbstractArrow arrow)) return;
+        if (!arrow.getTags().contains(TAG)) return;
+        if (!(arrow.getOwner() instanceof ServerPlayer tirador)) return;
+
+        tirador.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGEN_TICKS, REGEN_NIVEL));
+        tirador.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, RESIST_TICKS, RESIST_NIVEL));
+        tirador.heal(CURA);
+    }
 }
