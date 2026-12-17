@@ -33,7 +33,7 @@ public final class EnderiteArrow {
     static final int REGEN_TICKS = 5 * 20;     // Regeneracion III
     static final int REGEN_NIVEL = 2;          // 2 = nivel III
     static final int RESIST_TICKS = 10 * 20;   // Resistencia III
-    static final int RESIST_NIVEL = 2;
+    static final int RESIST_NIVEL = 1;
     static final float CURA = 8.0F;            // 8 de vida = 4 corazones
 
     private EnderiteArrow() {}
