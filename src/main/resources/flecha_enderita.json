@@ -1,0 +1,62 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "enderite_dp:enderite_arrow",
+                "minecraft:item_name": {
+                  "text": "Flecha de enderita",
+                  "italic": false,
+                  "color": "light_purple"
+                },
+                "minecraft:rarity": "epic",
+                "minecraft:custom_data": {
+                  "enderite_dp": "arrow"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Se Restaura con sida y estrellas del nether.",
+                    "italic": true,
+                    "color": "dark_purple"
+                  },
+                  {
+                    "text": "",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "Hace el triple de daño que una flecha normal.",
+                    "italic": false,
+                    "color": "gray"
+                  },
+                  {
+                    "text": "Al acertar: Regeneración III (5 s), Resistencia II",
+                    "italic": false,
+                    "color": "light_purple"
+                  },
+                  {
+                    "text": "(10 s) y te cura 4 corazones.",
+                    "italic": false,
+                    "color": "light_purple"
+                  },
+                  {
+                    "text": "No importa si tienes infinidad esta flecha se gastara.",
+                    "italic": false,
+                    "color": "gray"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
