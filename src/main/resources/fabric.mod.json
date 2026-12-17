@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "modpeque",
+  "version": "${version}",
+  "name": "Modpeque",
+  "description": "Mods pequenos basados en MHaivs Colossal. Solo servidor.",
+  "authors": ["MelHaivs"],
+  "environment": "server",
+  "entrypoints": {
+    "main": ["com.melhaivs.modpeque.ModPeque"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "mhaivs_colossal": "*"
+  }
+}
